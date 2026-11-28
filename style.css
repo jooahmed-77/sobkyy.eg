@@ -14,6 +14,7 @@ body {
   z-index: 100;
   background: #000;
   transition: opacity 0.9s ease;
+  animation: introFailsafe 0.6s ease 25s forwards;   /* only matters if script.js never runs */
 }
 #intro.hide { opacity: 0; pointer-events: none; }
 #introCanvas { display: block; width: 100%; height: 100%; }
@@ -47,10 +48,12 @@ body {
   cursor: pointer;
 }
 #skip:hover, #skip:focus-visible { opacity: 1; outline: none; }
+#skip:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Site (placeholder until the real pages are built) ---------- */
 #site {
   min-height: 100vh;
+  min-height: 100dvh;   /* mobile: ignores the collapsing browser bar */
   display: grid;
   place-content: center;
   gap: 14px;
@@ -58,11 +61,13 @@ body {
   padding: 24px;
   opacity: 0;
   transition: opacity 0.8s ease 0.2s;
+  animation: siteFailsafe 0.6s ease 25s forwards;    /* only matters if script.js never runs */
 }
 #site.show { opacity: 1; }
 
 #soon {
   font-size: clamp(56px, 16vw, 180px);
+  font-weight: 900;
   letter-spacing: -0.03em;
   min-height: 1em;
 }
@@ -89,4 +94,13 @@ body {
   z-index: 1;
   pointer-events: none;
   box-shadow: inset 0 0 16vw 5vw #000;
+}
+
+/* failsafe: if the script crashes or never loads, the site still shows up */
+@keyframes introFailsafe { to { opacity: 0; visibility: hidden; } }
+@keyframes siteFailsafe { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #soon::after { animation: none; }
+  #site { transition: none; }
 }
